@@ -80,6 +80,18 @@ export const ROUTES_SEO: RouteSeoMeta[] = [
     changefreq: 'monthly',
     priority: '0.8',
   },
+  {
+    page: 'privacy-policy',
+    path: '/privacy-policy',
+    fileName: 'privacy-policy.html',
+    title: 'Privacy Policy | Hemant Thakur',
+    description:
+      'Read the Privacy Policy for hemantthakur.in explaining how direct inquiries, external links, hosting, and personal data are handled by Hemant Thakur.',
+    canonical: `${SITE_URL}/privacy-policy`,
+    breadcrumbLabel: 'Privacy Policy',
+    changefreq: 'monthly',
+    priority: '0.5',
+  },
 ];
 
 export const getRouteMeta = (page: PageType): RouteSeoMeta => {
@@ -97,5 +109,6 @@ export const parseRouteFromPathname = (pathname: string): PageType | 'not-found'
   if (clean === 'services') return 'services';
   if (clean === 'portfolio') return 'portfolio';
   if (clean === 'contact') return 'contact';
+  if (clean === 'privacy-policy') return 'privacy-policy';
   return 'not-found';
 };

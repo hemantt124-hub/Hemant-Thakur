@@ -244,9 +244,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom bar */}
         <div className="mt-14 pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {currentYear} Hemant Thakur. All rights reserved.</p>
-          <p className="text-slate-400">
-            Delhi, India · Designed for Performance, Accessibility &amp; Organic Search Dominance
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-slate-400">
+            <a
+              href={getRoutePath('privacy-policy')}
+              onClick={(e) => handleNav('privacy-policy', e)}
+              className="hover:text-violet-300 transition-colors underline underline-offset-4 decoration-slate-700 hover:decoration-violet-400"
+            >
+              Privacy Policy
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>
+              Delhi, India · Designed for Performance, Accessibility &amp; Organic Search Dominance
+            </span>
+          </div>
         </div>
       </div>
     </footer>

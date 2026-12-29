@@ -23,6 +23,9 @@ const PortfolioView = lazy(() =>
 const ContactView = lazy(() =>
   import('./views/ContactView').then((m) => ({ default: m.ContactView }))
 );
+const PrivacyPolicyView = lazy(() =>
+  import('./views/PrivacyPolicyView').then((m) => ({ default: m.PrivacyPolicyView }))
+);
 
 function upsertMetaTag(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -170,6 +173,7 @@ export default function App() {
             {activePage === 'services' && <ServicesView onNavigate={navigateTo} />}
             {activePage === 'portfolio' && <PortfolioView onNavigate={navigateTo} />}
             {activePage === 'contact' && <ContactView onNavigate={navigateTo} />}
+            {activePage === 'privacy-policy' && <PrivacyPolicyView onNavigate={navigateTo} />}
           </Suspense>
         )}
         {activePage === 'not-found' && (

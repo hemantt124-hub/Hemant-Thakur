@@ -1,4 +1,4 @@
-export type PageType = 'home' | 'about' | 'services' | 'portfolio' | 'contact';
+export type PageType = 'home' | 'about' | 'services' | 'portfolio' | 'contact' | 'privacy-policy';
 
 export interface ServiceItem {
   id: string;
