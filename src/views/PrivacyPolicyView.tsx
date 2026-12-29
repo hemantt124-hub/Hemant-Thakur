@@ -26,7 +26,7 @@ const policySections = [
   { id: 'direct-communication', label: '3. Email & WhatsApp' },
   { id: 'how-we-use', label: '4. How Information Is Used' },
   { id: 'hosting-security', label: '5. Hosting & Technical Logs' },
-  { id: 'cookies-fonts', label: '6. Cookies & External Fonts' },
+  { id: 'cookies-fonts', label: '6. Cookies, Meta Pixel & Fonts' },
   { id: 'third-party-links', label: '7. Third-Party Links' },
   { id: 'data-retention', label: '8. Data Retention & Security' },
   { id: 'your-rights', label: '9. Your Privacy Rights' },
@@ -86,9 +86,9 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
           <div className="w-9 h-9 rounded-xl bg-indigo-950/60 border border-indigo-800/50 flex items-center justify-center">
             <Cookie className="w-4 h-4 text-indigo-400" aria-hidden="true" />
           </div>
-          <h2 className="text-sm font-bold text-white">No Ad Tracking Cookies</h2>
+          <h2 className="text-sm font-bold text-white">No Data Sales</h2>
           <p className="text-xs text-slate-400 leading-relaxed">
-            This site does not install third-party advertising pixels or sell visitor data to brokers.
+            Meta Pixel is used solely to measure site visits and ad effectiveness—never to sell your data.
           </p>
         </div>
 
@@ -225,18 +225,30 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
             </p>
           </section>
 
-          <section id="cookies-fonts" className="scroll-mt-28 p-6 sm:p-8 rounded-2xl bg-[#0b0b11] border border-slate-800/90 space-y-3">
+          <section id="cookies-fonts" className="scroll-mt-28 p-6 sm:p-8 rounded-2xl bg-[#0b0b11] border border-slate-800/90 space-y-4">
             <div className="flex items-center gap-2.5">
               <Cookie className="w-5 h-5 text-indigo-400 shrink-0" aria-hidden="true" />
               <h2 className="text-xl font-bold text-white tracking-tight">
-                6. Cookies &amp; External Fonts
+                6. Cookies, Meta Pixel &amp; External Fonts
               </h2>
             </div>
             <p>
-              This Website does <strong className="text-white">not</strong> set first-party advertising, behavioral profiling, or cross-site tracking cookies, and does not embed third-party ad networks.
+              This Website uses the <strong className="text-white">Meta Pixel</strong> (operated by Meta Platforms, Inc.) to understand page visits (<span className="font-mono text-xs text-slate-200">PageView</span> events), measure the effectiveness of advertising campaigns, and improve marketing relevance. The Meta Pixel may use cookies (such as <span className="font-mono text-xs text-slate-200">_fbp</span>) and receive standard browser data such as the URL visited, HTTP referrer, IP address, and browser/device information.
             </p>
             <p>
-              To render typography consistently, the Website loads font families (<span className="font-mono text-xs text-slate-200">Outfit</span> and <span className="font-mono text-xs text-slate-200">Plus Jakarta Sans</span>) from Google Fonts (<span className="font-mono text-xs text-slate-200">fonts.googleapis.com</span> / <span className="font-mono text-xs text-slate-200">fonts.gstatic.com</span>). When your browser requests those font files, Google receives standard request information such as your IP address and browser user agent. You can review Google&apos;s Privacy Policy at{' '}
+              You can learn how Meta collects and processes data in Meta&apos;s Privacy Policy at{' '}
+              <a
+                href="https://www.facebook.com/privacy/policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-violet-300 hover:text-white underline underline-offset-4"
+              >
+                facebook.com/privacy/policy
+              </a>
+              , and manage or limit ad tracking through your Meta account Ad Preferences or your browser cookie settings.
+            </p>
+            <p>
+              To render typography consistently, the Website also loads font families (<span className="font-mono text-xs text-slate-200">Outfit</span> and <span className="font-mono text-xs text-slate-200">Plus Jakarta Sans</span>) from Google Fonts (<span className="font-mono text-xs text-slate-200">fonts.googleapis.com</span> / <span className="font-mono text-xs text-slate-200">fonts.gstatic.com</span>). When your browser requests those font files, Google receives standard request information such as your IP address and browser user agent. You can review Google&apos;s Privacy Policy at{' '}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
@@ -246,9 +258,6 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({ onNavigate
                 policies.google.com/privacy
               </a>
               .
-            </p>
-            <p>
-              If analytics or performance measurement tools are introduced in the future, this Privacy Policy will be updated to explain what they collect before or at the time they go live.
             </p>
           </section>
 

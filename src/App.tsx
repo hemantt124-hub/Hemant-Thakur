@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { PageType } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -10,6 +10,12 @@ import {
   parseRouteFromPathname,
   SITE_URL,
 } from './seo/routesMeta';
+
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
 
 const AboutView = lazy(() =>
   import('./views/AboutView').then((m) => ({ default: m.AboutView }))
@@ -96,6 +102,8 @@ export default function App() {
     return parseRouteFromPathname(window.location.pathname);
   });
 
+  const isFirstRender = useRef(true);
+
   // Sync browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
@@ -104,6 +112,18 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Track Meta Pixel PageView on client-side route transitions
+  // (initial page load PageView is fired by the base snippet in index.html)
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (activePage !== 'not-found' && typeof window.fbq === 'function') {
+      window.fbq('track', 'PageView');
+    }
+  }, [activePage]);
 
   // Synchronize document head SEO tags & subpage BreadcrumbList structured data
   useEffect(() => {
